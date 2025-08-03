@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limited Time Offer! Claim your 10$-100$ Free</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #6e48aa 0%, #9d50bb 100%);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-weight: bold;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .offer-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-top: 30px;
+        }
+        
+        .hero-section {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+        
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+            padding: 30px;
+        }
+        
+        h1 {
+            color: #6e48aa;
+            margin-bottom: 15px;
+            font-size: 28px;
+            line-height: 1.3;
+        }
+        
+        .price {
+            margin: 20px 0;
+        }
+        
+        .current-price {
+            font-size: 36px;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+        
+        .old-price {
+            font-size: 24px;
+            text-decoration: line-through;
+            color: #95a5a6;
+            margin-left: 10px;
+        }
+        
+        .discount-badge {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-left: 10px;
+            font-size: 16px;
+        }
+        
+        /* Countdown Timer */
+        .countdown {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .countdown-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .timer-segment {
+            background: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            min-width: 50px;
+        }
+        
+        .timer-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #6e48aa;
+        }
+        
+        .timer-label {
+            font-size: 12px;
+            color: #95a5a6;
+        }
+        
+        /* CTA Button */
+        .cta-button {
+            display: block;
+            background: #27ae60;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 18px;
+            text-decoration: none;
+            margin: 25px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 0 #219653;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+        }
+        
+        .cta-button:hover {
+            background: #2ecc71;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #219653;
+        }
+        
+        .cta-button:active {
+            transform: translateY(1px);
+            box-shadow: 0 3px 0 #219653;
+        }
+        
+        /* Trust Badges */
+        .trust-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            margin: 20px 0;
+            gap: 15px;
+        }
+        
+        .badge {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+        }
+        
+        .badge i {
+            margin-right: 8px;
+            color: #6e48aa;
+            font-size: 20px;
+        }
+        
+        /* Bullet Points */
+        .benefits {
+            margin: 30px 0;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .benefit-icon {
+            color: #6e48aa;
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            margin: 40px 0;
+        }
+        
+        .testimonial {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .testimonial:before {
+            content: '"';
+            font-size: 60px;
+            color: #e0e0e0;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            line-height: 1;
+        }
+        
+        .testimonial-content {
+            padding-left: 30px;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            margin-top: 10px;
+            color: #6e48aa;
+        }
+        
+        /* FAQ Section */
+        .faq {
+            margin: 40px 0;
+        }
+        
+        .faq-item {
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+        
+        .faq-question {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #6e48aa;
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+        
+        .footer-links {
+            margin: 15px 0;
+        }
+        
+        .footer-links a {
+            color: #9d50bb;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        
+        /* Developer Profile */
+        .developer-profile {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .developer-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #9d50bb;
+            margin-bottom: 15px;
+        }
+        
+        .developer-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .developer-bio {
+            max-width: 500px;
+            margin: 0 auto 15px;
+            line-height: 1.5;
+        }
+        
+        .telegram-contact {
+            display: inline-flex;
+            align-items: center;
+            background: #0088cc;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        
+        .telegram-contact:hover {
+            background: #0077b5;
+        }
+        
+        .telegram-contact i {
+            margin-right: 8px;
+            font-size: 18px;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero-content, .hero-image {
+                flex: 100%;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .current-price {
+                font-size: 28px;
+            }
+            
+            .old-price {
+                font-size: 20px;
+            }
+            
+            .developer-profile {
+                padding: 20px 15px;
+            }
+        }
+        
+        /* Animation */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <!-- Banner 320×50 : Top ad -->
+    <script type="text/javascript"> 
+        atOptions = { 
+            'key' : '7c3ce7661b6276032ffb29201de896cb', 
+            'format' : 'iframe', 
+            'height' : 50, 
+            'width' : 320, 
+            'params' : {} 
+        }; 
+    </script> 
+    <script type="text/javascript" src="//www.highperformanceformat.com/7c3ce7661b6276032ffb29201de896cb/invoke.js"></script>
+
+    <header>
+        <div class="logo">Free USDT</div>
+        <div>Exclusive Offer For Today Only!</div>
+    </header>
+    
+    <div class="container">
+        <div class="offer-container">
+            <div class="hero-section">
+                <div class="hero-image">
+                    <img src="https://i.postimg.cc/52JPvLWT/Screenshot-20250803-164515-1.jpg" alt="Sony A7IV Camera">
+                </div>
+                <div class="hero-content">
+                    <h1>Get 10$-100$ Today And Transform Your Life!</h1>
+                    <p>Join over 10,000 satisfied users who have already received the amazing benefits of our free offer.</p>
+                    
+                    <div class="price">
+                        <span class="current-price">$10$-100$</span>
+                        <span class="old-price">00$</span>
+                        <span class="discount-badge">100% Free</span>
+                    </div>
+                    
+                    <div class="countdown">
+                        <div class="countdown-title">HURRY! OFFER ENDS IN:</div>
+                        <div class="timer">
+                            <div class="timer-segment">
+                                <div class="timer-number" id="hours">00</div>
+                                <div class="timer-label">HOURS</div>
+                            </div>
+                            <div class="timer-segment">
+                                <div class="timer-number" id="minutes">00</div>
+                                <div class="timer-label">MINUTES</div>
+                            </div>
+                            <div class="timer-segment">
+                                <div class="timer-number" id="seconds">00</div>
+                                <div class="timer-label">SECONDS</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button id="main-cta" class="cta-button pulse">
+                        <i class="fas fa-arrow-right"></i> Claim Now
+                    </button>
+                    
+                    <div class="trust-badges">
+                        <div class="badge">
+                            <i class="fas fa-shield-alt"></i> 100% Secure Checkout
+                        </div>
+                        <div class="badge">
+                            <i class="fas fa-lock"></i> Privacy Protected
+                        </div>
+                        <div class="badge">
+                            <i class="fas fa-headset"></i> 24/7 Support
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="benefits" style="padding: 0 30px 30px;">
+                <h2 style="text-align: center; margin-bottom: 20px; color: #6e48aa;">Here's What You'll Get:</h2>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="benefit-text"><strong>33MP Full-Frame Sensor:</strong> Capture stunning high-resolution images with exceptional detail and dynamic range.</div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="benefit-text"><strong>4K 60p Video:</strong> Professional-grade video capabilities with 10-bit 4:2:2 color depth.</div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="benefit-text"><strong>Real-time Eye AF:</strong> Advanced autofocus tracks human and animal eyes with incredible precision.</div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="benefit-text"><strong>Bonus #1:</strong> Free Camera Bag ($99 value) with every purchase.</div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="benefit-text"><strong>Bonus #2:</strong> 1-Year Extended Warranty included at no extra cost.</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Banner 300×250 middle Ad -->
+        <script type="text/javascript"> 
+            atOptions = { 
+                'key' : '674846739dd454e40f89892202117c13', 
+                'format' : 'iframe', 
+                'height' : 250, 
+                'width' : 300, 
+                'params' : {} 
+            }; 
+        </script> 
+        <script type="text/javascript" src="//www.highperformanceformat.com/674846739dd454e40f89892202117c13/invoke.js"></script>
+        
+        <div class="testimonials">
+            <h2 style="text-align: center; margin-bottom: 20px; color: #6e48aa;">What Our Customers Say:</h2>
+            
+            <div class="testimonial">
+                <div class="testimonial-content">
+                    <p>This offer completely changed my life! I was skeptical at first but after trying it for just one day, I saw i received 50$. Worth every penny!</p>
+                    <div class="testimonial-author">- Sarah J., Professional freelancer</div>
+                </div>
+            </div>
+            
+            <div class="testimonial">
+                <div class="testimonial-content">
+                    <p>I've tried many similar offer before but none received like this one. The offer is outstanding and the autofocus is revolutionary.</p>
+                    <div class="testimonial-author">- Michael T., Wedding Photographer</div>
+                </div>
+            </div>
+            
+            <div class="testimonial">
+                <div class="testimonial-content">
+                    <p>Wish I had found this sooner! It solved all my life problems. The bonus are worth more than the free.</p>
+                    <div class="testimonial-author">- David L., Travel Photographer</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="offer-container" style="margin-top: 30px; text-align: center; padding: 30px;">
+            <h2 style="color: #6e48aa; margin-bottom: 20px;">Ready To Transform Your life?</h2>
+            <p style="margin-bottom: 20px;">Click the button below to get instant claim to 10$-100$ and all the bonuses at this one-time free!</p>
+            
+            <div class="price" style="justify-content: center; display: flex;">
+                <span class="current-price">10$-100$</span>
+                <span class="old-price">00$</span>
+                <span class="discount-badge">100% Free</span>
+            </div>
+            
+            <button id="secondary-cta" class="cta-button pulse" style="max-width: 400px; margin-left: auto; margin-right: auto;">
+                <i class="fas fa-arrow-right"></i> YES! I WANT CLAIM NOW
+            </button>
+            
+            <div class="countdown" style="max-width: 500px; margin: 20px auto;">
+                <div class="countdown-title">OFFER EXPIRES IN:</div>
+                <div class="timer">
+                    <div class="timer-segment">
+                        <div class="timer-number" id="hours2">00</div>
+                        <div class="timer-label">HOURS</div>
+                    </div>
+                    <div class="timer-segment">
+                        <div class="timer-number" id="minutes2">00</div>
+                        <div class="timer-label">MINUTES</div>
+                    </div>
+                    <div class="timer-segment">
+                        <div class="timer-number" id="seconds2">00</div>
+                        <div class="timer-label">SECONDS</div>
+                    </div>
+                </div>
+            </div>
+            
+            <img src="https://i.postimg.cc/bYSykJDh/Ten-best-payment-gateways-in-the-US-1-1.jpg" alt="Payment Methods" style="max-width: 100%; margin: 20px auto; display: block;">
+        </div>
+        
+        <div class="faq">
+            <h2 style="text-align: center; margin-bottom: 20px; color: #6e48aa;">Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">Q: Is this a one-time payment or subscription?</div>
+                <div class="faq-answer">A: This is a one-time payment only. There are no hidden fees or recurring charges.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">Q: How soon will I receive my camera?</div>
+                <div class="faq-answer">A: We ship within 24 hours, with delivery typically in 2-3 business days.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">Q: Is there a money-back guarantee?</div>
+                <div class="faq-answer">A: Yes! We offer a 30-day 100% money-back guarantee with no questions asked.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">Q: What payment methods do you accept?</div>
+                <div class="faq-answer">A: We accept all major credit cards, PayPal, and other secure payment methods.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">Q: Do you offer international shipping?</div>
+                <div class="faq-answer">A: Yes, we ship worldwide with free shipping to most countries.</div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <!-- Native banner : bottom ad (placed above copyright) -->
+        <script async="async" data-cfasync="false" src="//pl27320837.profitableratecpm.com/cc2a810a45805db35a111260ba3ecd62/invoke.js"></script> 
+        <div id="container-cc2a810a45805db35a111260ba3ecd62"></div>
+        
+        <div>© 2025 @freeoffer. All Rights Reserved.</div>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Disclaimer</a>
+        </div>
+        
+        <div class="developer-profile">
+            <img src="https://i.postimg.cc/633mnyMx/Screenshot-20240325-173604-1.jpg" alt="Developer Photo" class="developer-photo">
+            <div class="developer-name">MUZAHIDUL ISLAM</div>
+            <div class="developer-bio">
+                Full-stack developer specializing in high-converting landing pages and web applications. 
+                Passionate about creating seamless user experiences and effective digital marketing solutions.
+            </div>
+            <a href="https://t.me/Zahidvhai06" class="telegram-contact" target="_blank">
+                <i class="fab fa-telegram"></i> Contact on Telegram
+            </a>
+        </div>
+    </footer>
+    
+    <!-- Popunder Ads -->
+    <script type='text/javascript' src='//pl27320830.profitableratecpm.com/8f/68/39/8f6839b653e6aa4dd955ca7a7fad761d.js'></script>
+    
+    <script>
+        // Countdown Timer - Fixed Version
+        function updateCountdown() {
+            // Set the target date (24 hours from now)
+            const now = new Date().getTime();
+            const targetDate = new Date();
+            targetDate.setDate(targetDate.getDate() + 1); // Add 1 day
+            targetDate.setHours(0, 0, 0, 0); // Set to midnight
+            
+            const distance = targetDate - now;
+            
+            // Calculate time units
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            // Display the results
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            
+            document.getElementById('hours2').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes2').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds2').textContent = seconds.toString().padStart(2, '0');
+            
+            // If the countdown is finished
+            if (distance < 0) {
+                clearInterval(countdownTimer);
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                
+                document.getElementById('hours2').textContent = '00';
+                document.getElementById('minutes2').textContent = '00';
+                document.getElementById('seconds2').textContent = '00';
+            }
+        }
+        
+        // Update immediately and then every second
+        updateCountdown();
+        const countdownTimer = setInterval(updateCountdown, 1000);
+        
+        // CTA Button Functionality - Fixed Version
+        document.getElementById('main-cta').addEventListener('click', function() {
+            // Track the click (you can add analytics here)
+            console.log('Main CTA clicked - redirecting to affiliate link');
+            
+            // Redirect to your affiliate link
+            window.location.href = 'https://t.co/qS8VI9BhFz';
+        });
+        
+        document.getElementById('secondary-cta').addEventListener('click', function() {
+            // Track the click (you can add analytics here)
+            console.log('Secondary CTA clicked - redirecting to affiliate link');
+            
+            // Redirect to your alternate affiliate link
+            window.location.href = 'hhttps://t.co/qS8VI9BhFz ';
+        });
+        
+        // Optional: Add confirmation before redirecting
+        function confirmRedirect(url) {
+            if(confirm("You're being redirected to our secure checkout page. Continue?")) {
+                window.location.href = url;
+            }
+        }
+    </script>
+</body>
+</html>
